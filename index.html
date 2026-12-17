@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Shivam Studio Tools • Interactive portfolio</title>
+<style>
+*{box-sizing:border-box}
+body{background:#f7f6f1;color:#152e33;font:16px/1.5 "Segoe UI",sans-serif;margin:auto;max-width:1120px;padding:4vw}
+header,footer,.line{display:flex;justify-content:space-between;align-items:center;gap:12px}
+header{border-bottom:1px solid #c3cbc3;padding-bottom:18px}
+header b{font-size:21px;letter-spacing:-.7px}
+small{font:600 12px monospace;letter-spacing:1px;text-transform:uppercase}
+nav{display:flex;gap:7px;flex-wrap:wrap;margin:28px 0 36px}
+button,input{font:inherit;border-radius:9px;padding:10px 14px;border:1px solid #b9c7c4;color:inherit;background:white}
+button{cursor:pointer;font-weight:600;font-size:14px}
+button:hover,button[aria-pressed=true]{background:#14363b;color:white}
+h1{font:normal clamp(33px,4vw,52px) Georgia;margin:10px 0;letter-spacing:-1px}
+p,footer{color:#526568;margin:0 0 28px}
+main{display:grid;grid-template-columns:1.2fr 1fr;gap:32px}
+form{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-content:start}
+label{font-size:14px;font-weight:600;min-width:0}
+label:first-child{grid-column:1/-1}
+input{width:100%;margin-top:5px;font-size:17px;font-weight:400;padding:13px}
+input:invalid{border-color:#bd4937}
+article{background:#123b40;border-radius:18px;padding:28px;color:white;overflow-wrap:anywhere}
+strong{display:block;font:500 38px/1.3 Georgia;margin:6px 0 22px;color:#dcfa9a}
+article button{background:transparent;border-color:#91acaa}
+button#copy{color:#18302d;background:#dcfa9a;border-color:transparent}
+.line{border-top:1px solid #406064;padding:10px 0;font-size:15px}
+.line b{font-variant-numeric:tabular-nums}
+section{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap}
+footer{margin-top:34px;font-size:14px}
+#name{margin-bottom:20px}
+button:disabled{opacity:.45;cursor:default}
+
+@media(max-width:720px){main{grid-template-columns:1fr}
+body{padding:20px}
+nav{margin:20px 0}
+header small{max-width:94px}
+article{padding:22px}
+form{gap:12px}
+footer{align-items:start}
+}
+
+@media print{nav,button,footer,#hint{display:none}
+main{display:block}
+article,strong{color:black;background:white}
+article{padding:18px 0}
+input{padding:2px;border:none}
+form{gap:6px}
+}
+
+a{color:inherit;font-size:14px}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #089087;outline-offset:3px}
+
+@media(max-width:450px){form{grid-template-columns:1fr}
+header b{font-size:17px}
+a{white-space:nowrap}
+strong{font-size:30px}
+footer{flex-wrap:wrap}
+}
+
+@media print{header a{display:none}
+}
+
+</style>
+<header>
+<b>◩ &nbsp;Shivam Studio Tools</b>
+<a href="https://github.com/shivam911898/shivam911898.github.io">View source ↗</a>
+</header>
+<nav aria-label="Choose a calculator">
+</nav>
+<small id="index">
+</small>
+<h1>
+</h1>
+<p id="hint">
+</p>
+<main>
+<form>
+</form>
+<article aria-live="polite">
+<div id="name">
+</div>
+<small id="headline">
+</small>
+<strong>
+</strong>
+<div id="result">
+</div>
+<section>
+<button id="copy">Copy summary</button>
+<button id="pdf">Print / Save PDF</button>
+</section>
+</article>
+</main>
+<footer>
+<span>Shivam Kumar Yadav · AI-assisted development<br>Sample data in INR. Changes stay here until refresh.</span>
+<button id="reset">Reset example</button>
+</footer>
+<script>
+// Format only for display. Preserve precision inside each calculation.
+const cash=x=>'₹'+x.toLocaleString('en-IN',{maximumFractionDigits:2})
+// Each demo defines a title, instructions, reference, input schema and pricing function.
+const demos=[
+['Homestays','Room booking','Change the departure date to see how much the guest still owes.','Pine Room / Mira',[['Arrival','2027-01-01'],['Departure','2027-01-04'],['Nightly rate',2300],['Already paid',2000]],(a,b,r,p)=>{let n=(Date.parse(b)-Date.parse(a))/86400000,t=n*r;
+  return n<=0?'Departure must follow arrival.':[p>t?'Refund due':'Balance due',cash(Math.abs(t-p)),[['Nights',n],['Room charge',cash(t)],['Received',cash(p)]]]
+}],
+['Catering','Banquet estimate','Try a smaller guest list to see how the minimum guarantee affects the bill.','Garden reception',[['Expected guests',135,1],['Minimum plates',150],['Rate per plate',650],['Service team',6000],['Transport',2800],['Advance',25000]],(g,m,r,s,d,p)=>{let n=Math.max(g,m),t=n*r+s+d;
+  return p>t?'Advance exceeds the estimate.':['Balance due',cash(t-p),[['Billable plates',n],['Food',cash(n*r)],['Team and transport',cash(s+d)],['Total estimate',cash(t)],['Advance',cash(p)]]]
+}],
+['Print shops','Print run pricing','Compare quantities and see how the setup charge affects the price per copy.','Booklet / A5',[['Copies',250,1],['Pages per copy',16,1],['Paise per page',85],['Binding per copy',12],['Setup charge',800],['Discount %',5,0,100]],(q,n,r,b,f,d)=>{let t=q*(n*r/100+b)+f,u=t*(100-d)/100;
+  return ['Order total',cash(u),[['Printed pages',q*n],['Before discount',cash(t)],['Discount',cash(t-u)],['Per copy',cash(u/q)]]]
+}],
+['Photography','Wedding coverage','Set the album size and number of events. Each extra sheet holds six photos.','Anya & Dev',[['Events',2,1],['Rate per event',18000],['Photos selected',330],['Photos included',300],['Price per extra sheet',450],['Film package',12000]],(e,r,p,b,s,f)=>{let n=Math.ceil(Math.max(0,p-b)/6);
+  return ['Package total',cash(e*r+n*s+f),[['Coverage',cash(e*r)],['Extra sheets',n],['Album upgrade',cash(n*s)],['Film',cash(f)]]]
+}],
+['Workshops','Compare two venues','Find the lower cost for your group and check the cost per attendee.','Weekend workshop',[['Attendees',35,1],['Days',2,1],['Hall A per day',6000],['A per person daily',450],['Hall B per day',9500],['B per person daily',320]],(n,d,a,b,c,e)=>{let x=d*(a+b*n),y=d*(c+e*n);
+  return [x===y?'Equal cost':x<y?'Hall A costs less':'Hall B costs less',cash(Math.min(x,y)),[['Hall A',cash(x)],['Hall B',cash(y)],['Savings',cash(Math.abs(x-y))],['Best price per person',cash(Math.min(x,y)/n)]]]
+}]]
+// The view keeps one draft per tab in memory. Only the tab name goes into the URL.
+const $=q=>document.querySelector(q),form=$('form'),saved=[];
+  let current=0,summary=''
+function choose(i){
+  current=i;
+  let [title,heading,info,example,fields]=demos[i];
+  document.querySelectorAll('nav button').forEach((b,j)=>b.setAttribute('aria-pressed',i===j));
+  $('#index').textContent='Demo 0'+(i+1)+' / 05';
+  $('h1').textContent=heading;
+  $('#hint').textContent=info;
+  form.innerHTML='<label>Reference<input required maxlength="65"></label>'+fields.map(([label,x,min=0,max=1000000])=>'<label>'+label+'<input required '+(typeof x==='string'?'type="date" min="1900-01-01" max="9999-12-31"':'type="number" min="'+min+'" max="'+max+'" step="1"')+'></label>').join('');
+  [example,...fields.map(f=>f[1])].forEach((x,j)=>form.elements[j].value=saved[i]?.[j]??x);
+  update()}
+function update(){
+  let a=saved[current]=Array.from(form.elements,x=>x.value),[name,...values]=a;
+  let result=!name.trim()?'Enter a reference.':form.checkValidity()?demos[current][5](...values.map((v,j)=>form.elements[j+1].type==='number'?Number(v):v)):'Check the highlighted values. Use whole numbers for quantities and rates.';
+  let valid=Array.isArray(result);
+  $('#copy').disabled=$('#pdf').disabled=!valid;
+  $('#copy').textContent='Copy summary';
+  $('#name').textContent=name;
+  $('#headline').textContent=valid?result[0]:'Review inputs';
+  $('strong').textContent=valid?result[1]:'—';
+  $('#result').innerHTML=valid?result[2].map(([k,v])=>'<div class="line"><span>'+k+'</span><b>'+v+'</b></div>').join(''):result;
+  if(valid)summary=[demos[current][1],name,...values.map((v,j)=>demos[current][4][j][0]+'  '+v),'',...result[2].map(x=>x.join('  ')),result[0]+'  '+result[1]].join('\n')}
+form.oninput=update;
+  form.onsubmit=e=>e.preventDefault();
+  $('#copy').onclick=async()=>{try{await navigator.clipboard.writeText(summary);
+  $('#copy').textContent='Copied'}catch{prompt('Copy this summary',summary)}};
+  $('#pdf').onclick=()=>window.print();
+  $('#reset').onclick=()=>{delete saved[current];
+  choose(current)};
+  demos.forEach(([label],i)=>{let b=document.createElement('button');
+  b.textContent=label;
+  b.onclick=()=>{location.hash=label.toLowerCase().replaceAll(' ','-');
+  choose(i)};
+  $('nav').append(b)})
+function openLinkedDemo(){
+  const index=demos.findIndex(([label])=>label.toLowerCase().replaceAll(' ','-')===location.hash.slice(1))
+  choose(Math.max(index,0))
+}
+window.onhashchange=openLinkedDemo
+openLinkedDemo()
+</script>
+</html>
